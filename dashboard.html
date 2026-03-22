@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>xAI Worker Dashboard</title>
+<style>
+body{font-family:sans-serif;background:#111;color:#eee;padding:40px}
+.card{background:#222;border-radius:10px;padding:20px;margin-bottom:20px}
+h1{color:#ff6ec7}
+</style>
+</head>
+<body>
+  <h1>☁️ Worker Dashboard</h1>
+  <div class="card" id="stats">
+    Fetching data from Worker...
+  </div>
+  <script>
+  fetch("./worker-meta.json")
+    .then(r=>r.json())
+    .then(d=>{
+      document.getElementById('stats').innerHTML=`
+        <b>Worker URL:</b> <a href="${d.url}" style="color:#6cf">${d.url}</a><br>
+        <b>Build ID:</b> ${d.build}<br>
+        <b>Uptime:</b> ${d.uptime}s<br>
+        <b>Last Checked:</b> ${new Date().toLocaleTimeString()}`
+    }).catch(()=>{document.getElementById('stats').textContent="Unable to load meta."})
+  </script>
+</body>
+</html>
