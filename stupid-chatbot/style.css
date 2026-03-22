@@ -1,0 +1,19 @@
+body {
+  background: linear-gradient(135deg,#7f00ff,#e100ff);
+  font-family: "Segoe UI",sans-serif;
+  display:flex;justify-content:center;align-items:center;
+  height:100vh;margin:0;color:#fff;
+}
+.chat-container{background:rgba(255,255,255,0.1);backdrop-filter:blur(8px);
+  border-radius:16px;width:400px;max-width:95vw;padding:20px;
+  box-shadow:0 0 20px rgba(255,255,255,0.2);}
+#chat-box{height:400px;overflow-y:auto;margin-bottom:10px;background:rgba(0,0,0,0.1);
+  border-radius:10px;padding:10px;}
+.message{margin:8px 0;padding:10px 14px;border-radius:12px;max-width:80%;word-wrap:break-word;}
+.user{background:rgba(0,255,255,0.3);}
+.bot{background:rgba(255,255,255,0.2);}
+.input-row{display:flex;gap:8px;}
+#user-input{flex:1;padding:10px;border-radius:8px;border:none;outline:none;}
+#send-btn{padding:10px 16px;border:none;border-radius:8px;background:#ff6ec7;color:#fff;
+  cursor:pointer;font-weight:bold;}
+#send-btn:hover{background:#ff85d2;}
